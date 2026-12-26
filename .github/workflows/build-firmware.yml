@@ -599,7 +599,7 @@ jobs:
           done
           # --- fwupdate 在线更新用：额外生成一份带源码修订号的 sysupgrade 镜像 ---
           # 内置 fwupdate 只识别文件名以 -r<数字>(+<数字>)?-<hash>.bin 结尾的资产
-          REV="$(sh scripts/getver.sh | tail -n1)"
+          REV="$(bash scripts/getver.sh | tail -n1)"
           echo "[i] fwupdate revision = ${REV}"
           shopt -s nullglob
           for f in upload/*squashfs-sysupgrade.bin; do
