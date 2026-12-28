@@ -1,0 +1,19 @@
+#!/bin/sh /etc/rc.common
+# 注意：
+# 1) 文件名不能以 lucky 开头（例如不要叫 lucky-bootstrap），
+#    否则官方 install.sh 会把 /etc/init.d/lucky* 当成已有的 Lucky 服务误删。
+# 2) 不能写 "procd_set_param respawn 0 0 0"：procd 里 0 0 0 表示
+#    threshold=0 / timeout=0 / retry=0 → 无限立即重启，会把 CPU 打满。
+#    这是一次性任务，不写 respawn 即可（默认不自动重启）。
+
+START=99
+USE_PROCD=1
+
+start_service() {
+	# 由 auto-lucky.sh 判定是否已安装，已装好会立刻退出；每次开机只跑一次
+	procd_open_instance
+	procd_set_param command /usr/local/sbin/auto-lucky.sh
+	procd_set_param stdout 0
+	procd_set_param stderr 0
+	procd_close_instance
+}

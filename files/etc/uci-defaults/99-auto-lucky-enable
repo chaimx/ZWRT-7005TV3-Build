@@ -1,0 +1,10 @@
+#!/bin/sh
+# 开机自启 auto-lucky 服务（名字故意不以 lucky 开头，避开 install.sh 的 lucky* 扫描）。
+# 每次 sysupgrade 后新固件的 /etc/uci-defaults 会再执行一遍，自动重新 enable。
+# 同时补 chmod，避免通过 GitHub 网页新增文件时丢了执行位。
+chmod 755 /etc/init.d/auto-lucky /usr/local/sbin/auto-lucky.sh 2>/dev/null
+
+if [ -x /etc/init.d/auto-lucky ]; then
+	/etc/init.d/auto-lucky enable
+fi
+exit 0
