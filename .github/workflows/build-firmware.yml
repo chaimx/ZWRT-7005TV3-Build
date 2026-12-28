@@ -597,6 +597,19 @@ jobs:
                 ;;
             esac
           done
+          
+          # --- fwupdate 在线更新用：额外生成一份带源码修订号的 sysupgrade 镜像 ---
+          # 内置 fwupdate 只识别文件名以 -r<数字>(+<数字>)?-<hash>.bin 结尾的资产
+          REV="$(bash scripts/getver.sh | tail -n1)"
+          echo "[i] fwupdate revision = ${REV}"
+          for f in upload/*squashfs-sysupgrade.bin; do
+            [ -f "$f" ] || continue
+            case "$(basename "$f")" in
+              *-"${REV}".bin) ;;
+              *) cp -v "$f" "${f%.bin}-${REV}.bin" ;;
+            esac
+          done
+          ls upload/*-r*.bin >/dev/null || { echo "::error::未生成带 revision 的 sysupgrade 镜像"; exit 1; }
 
           for f in bin/targets/zte/zx279133/*.manifest bin/targets/zte/zx279133/*.sha256sums; do
             [ -f "$f" ] && cp -v "$f" upload/
