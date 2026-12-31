@@ -246,7 +246,7 @@ jobs:
           sudo timedatectl set-timezone Asia/Shanghai
 
       - name: 检出构建配置仓库
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: cfg
           fetch-depth: 1
@@ -304,7 +304,7 @@ jobs:
 
       - name: 恢复 dl + ccache 共享缓存
         if: ${{ !inputs.check_only }}
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             /mnt/wrt/repo/dl
@@ -571,7 +571,7 @@ jobs:
 
       - name: 保存 dl + ccache 共享缓存
         if: ${{ success() && !inputs.check_only && matrix.device == needs.prepare.outputs.cache_saver }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             /mnt/wrt/repo/dl
@@ -736,7 +736,7 @@ jobs:
 
       - name: 上传 artifact
         if: ${{ !inputs.check_only }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ZWRT-${{ matrix.device }}-${{ github.run_number }}
           path: /mnt/wrt/repo/upload/*
@@ -746,7 +746,7 @@ jobs:
       - name: 创建 Release
         # 手动勾了 release，或者本次是定时触发，都发 Release
         if: ${{ (inputs.release || github.event_name == 'schedule') && !inputs.check_only }}
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           # Latest 全局只有一个，多机型都抢会互相顶掉；
           # 只让主力机型做 Latest，其余照常发但不占标记
