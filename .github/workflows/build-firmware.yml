@@ -423,6 +423,7 @@ jobs:
           echo "[i] 机型 ${DEVICE} -> subtarget ${SUBTARGET}"
 
           cat > .config <<EOF
+          CONFIG_TARGET_zte=y
           CONFIG_TARGET_zte_${SUBTARGET}=y
           CONFIG_TARGET_zte_${SUBTARGET}_DEVICE_${DEVICE}=y
           CONFIG_LUCI_LANG_zh_Hans=y
