@@ -72,29 +72,29 @@ ZWRT-Build/
 
 ---
 
-## 支持的机型
+上游 `fxfall/ZWRT @ master` 的 README 目前列出 **38 个机型 Profile**（其正文统计口径为 35 款实体硬件、33 款 `ZX279133`/`ZX279132` 机型共 57 个 `.mk` Profile，另含 `ZX279131`/`ZX279128` 独立目标）。
 
-上游 `target/linux/zte/image/` 目前定义了 **17 个机型**，**全部 17 台都已接入工作流**（都是勾选项），默认勾选前四台（SG350H / G7615 / F7005MV3 / G7615AV5），一次构建全出这四台；其余按需点开。
+本仓库工作流已接入其中 **17 个常用 ZX279133 / ZX279132 Profile**（均为 `workflow_dispatch` 勾选项），默认勾选前四台（SG350H / G7615 / F7005MV3 / G7615AV5），一次构建全出这四台；其余按需点开。
 
-| 默认 | input | Profile | 机型 | 产物 |
-|:---:|---|---|---|---|
-| ✅ | `dev_star_sg350h` | `star_sg350h` | STAR SG350H<br>*兼容 SG351 / SG350 v1.1* | sysupgrade + itb |
-| ✅ | `dev_zte_g7615` | `zte_g7615` | ZTE ZXHN G7615<br>*上游已恢复 PCIe/Wi-Fi 与 sysupgrade，测试/未实机验证* | sysupgrade + itb |
-| ✅ | `dev_zte_f7005mv3` | `zte_f7005mv3` | ZTE ZXHN F7005MV3 | sysupgrade + itb |
-| ✅ | `dev_zte_g7615av5` | `zte_g7615av5` | ZTE ZXHN G7615AV5<br>*已实机测试验收（LAN/5GHz/2.5G/Combo PON）* | sysupgrade + itb |
-| | `dev_zte_f7005tv3` | `zte_f7005tv3` | ZTE ZXHN F7005TV3<br>*中国电信 10G-EPON 无 Wi-Fi，2026-12-09 新增* | sysupgrade + itb |
-| | `dev_cmdc_hx5-9salite` | `cmdc_hx5-9salite` | CMDC HX5-9saLite<br>*OEM F627 V6.0* | sysupgrade + itb |
-| | `dev_skyworth_sk-d840n` | `skyworth_sk-d840n` | Skyworth SK-D840N<br>*中国移动无 Wi-Fi ONU* | sysupgrade + itb |
-| | `dev_skyworth_sk-d849n-cu` | `skyworth_sk-d849n-cu` | Skyworth SK-D849N CU<br>*测试，未实机验证* | sysupgrade + itb |
-| | `dev_zte_f7015uv3b` | `zte_f7015uv3b` | ZTE ZXHN F7015UV3b<br>*测试，未实机验证* | sysupgrade + itb |
-| | `dev_zte_f7015tv3` | `zte_f7015tv3` | ZTE ZXHN F7015TV3<br>*2026-12-05 新增* | sysupgrade + itb |
-| | `dev_zte_f7615uv3b` | `zte_f7615uv3b` | ZTE ZXHN F7615UV3b<br>*2026-12-05 新增，测试 / 实机验证中* | sysupgrade + itb |
-| | `dev_zte_f7615mv3` | `zte_f7615mv3` | ZTE ZXHN F7615MV3<br>*Stage-1，仅内存引导，未实机验证* | **仅 itb** |
-| | `dev_zte_f7615mv30` | `zte_f7615mv30` | ZTE ZXHN F7615MV30<br>*已实机验证刷机/Wi-Fi/USB，O5 待带纤实测* | sysupgrade + itb |
-| | `dev_zte_g7615v2` | `zte_g7615v2` | ZTE ZXHN G7615V2<br>*测试，未实机验证* | sysupgrade + itb |
-| | `dev_zte_g7715v5` | `zte_g7715v5` | ZTE ZXHN G7715V5<br>*持久化 NAND/PON/USB 已实机验证，Wi-Fi 7 QCN9224 待修复* | sysupgrade + itb |
-| | `dev_zte_zxslc-sr1010` | `zte_zxslc-sr1010` | ZTE ZXSLC SR1010 | sysupgrade + itb |
-| | `dev_zte_zxslc-sr1010-max` | `zte_zxslc-sr1010-max` | ZTE ZXSLC SR1010 Max | sysupgrade + itb |
+| 默认 | input | Profile | 机型 | 上游状态 | 产物 |
+|:---:|---|---|---|---|---|
+| ✅ | `dev_star_sg350h` | `star_sg350h` | STAR SG350H<br>*兼容 SG351 / SG350 v1.1* | 🟢 已验证 | sysupgrade + itb |
+| ✅ | `dev_zte_g7615` | `zte_g7615` | ZTE ZXHN G7615<br>*ZX279132，Syzygy 双 UBI；刷闪存前需先刷 Syzygy U-Boot* | 🔵 测试中 | sysupgrade + itb |
+| ✅ | `dev_zte_f7005mv3` | `zte_f7005mv3` | ZTE ZXHN F7005MV3<br>*移动版* | 🟢 已验证 | sysupgrade + itb |
+| ✅ | `dev_zte_g7615av5` | `zte_g7615av5` | ZTE ZXHN G7615AV5<br>*FTTR 主网关* | 🟢 已验证 | sysupgrade + itb |
+| | `dev_zte_f7005tv3` | `zte_f7005tv3` | ZTE ZXHN F7005TV3<br>*电信版* | 🟢 已验证 | sysupgrade + itb |
+| | `dev_cmdc_hx5-9salite` | `cmdc_hx5-9salite` | CMDC HX5-9saLite<br>*OEM F627 V6.0* | 🟢 已验证 | sysupgrade + itb |
+| | `dev_skyworth_sk-d840n` | `skyworth_sk-d840n` | Skyworth SK-D840N<br>*移动版，无 Wi-Fi* | 🟢 已验证 | sysupgrade + itb |
+| | `dev_skyworth_sk-d849n-cu` | `skyworth_sk-d849n-cu` | Skyworth SK-D849N CU<br>*联通版，默认未勾无线包* | 🔵 测试中 | sysupgrade + itb |
+| | `dev_zte_f7015uv3b` | `zte_f7015uv3b` | ZTE ZXHN F7015UV3b<br>*联通版* | 🔵 测试中 | sysupgrade + itb |
+| | `dev_zte_f7015tv3` | `zte_f7015tv3` | ZTE ZXHN F7015TV3<br>*电信版，部分指示灯待核对* | 🟡 部分可用 | sysupgrade + itb |
+| | `dev_zte_f7615uv3b` | `zte_f7615uv3b` | ZTE ZXHN F7615UV3b<br>*联通 FTTR，下行 FTTR 口暂未适配* | 🔵 测试中 | sysupgrade + itb |
+| | `dev_zte_f7615mv3` | `zte_f7615mv3` | ZTE ZXHN F7615MV3<br>*移动版* | 🟢 已验证 | sysupgrade + itb |
+| | `dev_zte_f7615mv30` | `zte_f7615mv30` | ZTE ZXHN F7615MV30<br>*移动版* | 🟢 已验证 | sysupgrade + itb |
+| | `dev_zte_g7615v2` | `zte_g7615v2` | ZTE ZXHN G7615V2<br>*联通 FTTR* | 🔵 测试中 | sysupgrade + itb |
+| | `dev_zte_g7715v5` | `zte_g7715v5` | ZTE ZXHN G7715V5<br>*持久化 NAND/PON/USB 正常，Wi-Fi 7 QCN9224 与下行 FTTR 待修复* | 🟡 部分可用 | sysupgrade + itb |
+| | `dev_zte_zxslc-sr1010` | `zte_zxslc-sr1010` | ZTE ZXSLC SR1010<br>*工作流未提供外部引导文件，按上游默认仅出内存版* | 🟢 已验证 | **仅 itb** |
+| | `dev_zte_zxslc-sr1010-max` | `zte_zxslc-sr1010-max` | ZTE ZXSLC SR1010 Max<br>*单槽合并布局* | 🟢 已验证 | sysupgrade + itb |
 
 定时构建编 `star_sg350h` + `zte_g7615` + `zte_f7005mv3` + `zte_g7615av5`，四台并行、一次出齐；面板前四台就是这四台。
 
